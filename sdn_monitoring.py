@@ -25,6 +25,18 @@ HEADERS = {
     "Content-Type": "application/json"
 }
 
+def get_auth_token():
+    """
+    [BONNE PRATIQUE - SÉCURISATION API]
+    Fonction pour récupérer un token d'authentification (ex: OpenDaylight AAA).
+    Au lieu d'envoyer les identifiants en clair à chaque requête, on utilise un token.
+    (Commenté pour le lab, mais c'est la réponse à la problématique de sécurisation).
+    """
+    token_url = f"http://{ODL_IP}:{ODL_PORT}/oauth2/token"
+    # response = requests.post(token_url, data={"grant_type": "password", "username": ODL_USER, "password": ODL_PASS})
+    # return response.json().get("access_token")
+    return "example_token_12345"
+
 def get_network_nodes():
     """
     Récupère l'état de santé de tous les équipements (nœuds) du réseau depuis le contrôleur ODL.

@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Projet de Recherche Réseaux et Services : Vers l'Infrastructure Hybride et Automatisée
 ## Module d'Automatisation et de Monitoring SDN
 
@@ -51,3 +50,15 @@ Lors d'une exécution réussie, le script génère deux fichiers de rapport d'é
 - `network_health_report.csv`
 
 Ces fichiers peuvent ensuite être ingérés par d'autres systèmes de dashboarding, ou annexés comme preuve du bon fonctionnement de l'automatisation dans le dossier technique.
+
+---
+
+### 🔐 Sécurisation de l'API REST (Réponse à la problématique)
+
+Une question clé du projet est de savoir : *"Comment sécuriser l'accès à l'API du contrôleur (Gestion des tokens/tickets) ?"*
+
+Pour passer d'un environnement de laboratoire (où les identifiants circulent en clair via `HTTPBasicAuth`) à une infrastructure en production, **trois bonnes pratiques** doivent être combinées :
+
+1. **Chiffrement du transport (HTTPS)** : Le port 8181 utilisé par RESTCONF permet de faire transiter les mots de passe et les données en clair. L'activation du protocole TLS (via des certificats SSL/TLS) est indispensable pour empêcher le *sniffing* réseau.
+2. **Authentification par Token (ex: OpenDaylight AAA)** : Au lieu d'utiliser un couple `nom d'utilisateur/mot de passe` à chaque requête GET/POST, le script Python doit s'authentifier une seule fois auprès du service d'authentification (AAA) pour récupérer un **Token d'Accès** (ex: OAuth2). Ce jeton a une durée de vie limitée et est inséré dans le header des requêtes suivantes (`Authorization: Bearer <token>`). *Une méthode `get_auth_token()` a été laissée en commentaire dans le script `sdn_monitoring.py` pour illustrer cette mécanique.*
+3. **Gestion des Rôles (RBAC)** : S'assurer que le token fourni aux scripts d'automatisation dispose uniquement des droits de "lecture seule" (Read-Only) pour faire du monitoring, empêchant ainsi une altération malveillante ou accidentelle de la table de routage SDN en cas de compromission du script.
