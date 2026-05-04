@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Projet de Recherche Réseaux et Services : Vers l'Infrastructure Hybride et Automatisée
 ## Module d'Automatisation et de Monitoring SDN
 
